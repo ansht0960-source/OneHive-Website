@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OneHive | Login</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        body { font-family: 'Outfit', sans-serif; background: #f4f7f6; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+        .box { background: white; padding: 40px; border-radius: 20px; width: 350px; text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
+        h2 { color: #082347; margin-bottom: 20px; }
+        
+        input { width: 100%; padding: 12px; margin: 8px 0; border: 1px solid #ddd; border-radius: 8px; box-sizing: border-box; font-size: 14px; }
+        
+        button { width: 100%; padding: 12px; background: #082347; color: white; border: none; border-radius: 8px; font-weight: bold; cursor: pointer; margin-top: 15px; transition: 0.3s; }
+        button:hover { background: #FF9900; }
+        
+        p { font-size: 14px; margin-top: 15px; color: #555; }
+        a { color: #FF9900; text-decoration: none; font-weight: bold; }
+        
+        /* BACK TO HOME LINK STYLE */
+        .home-link { 
+            display: inline-block; margin-top: 20px; 
+            color: #777; font-size: 13px; text-decoration: none; 
+            border: 1px solid #ddd; padding: 8px 15px; border-radius: 20px;
+            transition: 0.3s;
+        }
+        .home-link:hover { background: #eee; color: #333; }
+    </style>
+</head>
+<body>
+    <div class="box">
+        <h2>Welcome Back</h2>
+        <input type="email" id="loginEmail" placeholder="Email Address">
+        <input type="password" id="loginPass" placeholder="Password">
+        
+        <button onclick="loginUser()">Login</button>
+        
+        <p>New here? <a href="register.html">Create Account</a></p>
+        
+        <a href="index.html" class="home-link"><i class="fas fa-arrow-left"></i> Back to Home</a>
+    </div>
+
+    <script>
+        function loginUser() {
+            let email = document.getElementById('loginEmail').value.trim();
+            let password = document.getElementById('loginPass').value.trim();
+
+            if(!email || !password) { alert("Please fill all fields."); return; }
+
+            // 1. Get Data
+            let users = JSON.parse(localStorage.getItem('allUsersData')) || [];
+
+            // 2. Match User
+            let user = users.find(u => u.email.toLowerCase() === email.toLowerCase() && u.password === password);
+
+            if(user) {
+                // Success
+                localStorage.setItem('isLoggedIn', 'true');
+                localStorage.setItem('userName', user.name);
+                localStorage.setItem('currentUserEmail', user.email);
+                
+                alert("✅ Login Successful! Welcome " + user.name);
+                window.location.href = "index.html";
+            } else {
+                // Fail
+                if(users.length === 0) {
+                    alert("⚠ No accounts found. Please Register first.");
+                } else {
+                    alert("❌ Wrong Email or Password!");
+                }
+            }
+        }
+    </script>
+</body>
+</html>
